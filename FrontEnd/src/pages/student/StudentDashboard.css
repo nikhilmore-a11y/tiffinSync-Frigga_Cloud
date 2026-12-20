@@ -1,0 +1,9 @@
+.meal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.upcoming-section { margin-top: 32px; }
+.upcoming-section h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.upcoming-row { min-height: 48px; display: grid; grid-template-columns: 140px 1fr auto; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--color-border); }
+.upcoming-row:last-child { border-bottom: 0; }
+.upcoming-row span { color: var(--color-text-secondary); }
+.upcoming-fallback { margin-top: 16px; }
+@media (max-width: 800px) { .meal-grid { grid-template-columns: 1fr; } }
+@media (min-width: 801px) and (max-width: 1050px) { .meal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

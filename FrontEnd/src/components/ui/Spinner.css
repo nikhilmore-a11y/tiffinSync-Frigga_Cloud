@@ -1,0 +1,2 @@
+.spinner { width: 16px; height: 16px; border: 2px solid var(--color-border); border-top-color: var(--color-accent); border-radius: 50%; display: inline-block; }
+.loading-block { display: flex; align-items: center; gap: 8px; color: var(--color-text-secondary); font-size: 12px; }
