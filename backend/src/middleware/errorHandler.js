@@ -1,4 +1,3 @@
-import config from '../config/env.js';
 import ApiError from '../utils/ApiError.js';
 
 export default function errorHandler(error, req, res, next) {
@@ -23,8 +22,6 @@ export default function errorHandler(error, req, res, next) {
 
   const response = { success: false, message };
   if (details) response.details = details;
-  if (config.NODE_ENV === 'development' && !(error instanceof ApiError) && error.stack) {
-    response.stack = error.stack;
-  }
+  if (statusCode >= 500) console.error(error);
   res.status(statusCode).json(response);
 }

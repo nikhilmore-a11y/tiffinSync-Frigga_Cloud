@@ -45,11 +45,15 @@ export default function MyMessPage() {
     return <div className="route-loading"><InlineAlert tone="error">{error}</InlineAlert></div>;
   }
   if (!subscription && !notice) return <Navigate to="/student/join" replace />;
+  const cancellationNotice = subscription?.status === 'inactive' && subscription.endDate
+    ? `Subscription ends on ${formatDateKolkata(subscription.endDate)}. Today's planned meals remain eligible.`
+    : '';
 
   return (
     <div className="page membership-page">
       <PageHeader title="My mess" subtitle="Your current subscription details." />
       {notice && <InlineAlert tone="info">{notice}</InlineAlert>}
+      {cancellationNotice && <InlineAlert tone="info">{cancellationNotice}</InlineAlert>}
       {error && <InlineAlert tone="error">{error}</InlineAlert>}
       {subscription && (
         <Card>
@@ -59,12 +63,16 @@ export default function MyMessPage() {
             <div><dt>Status</dt><dd>{subscription.status}</dd></div>
             <div><dt>Joined</dt><dd>{formatDateKolkata(subscription.joinedAt)}</dd></div>
           </dl>
-          <div className="membership-actions">
-            <Button variant="secondary" loading={isCancelling} onClick={cancel}>Cancel subscription</Button>
-          </div>
+          {subscription.status === 'active' && (
+            <div className="membership-actions">
+              <Button variant="secondary" loading={isCancelling} onClick={cancel}>Cancel subscription</Button>
+            </div>
+          )}
         </Card>
       )}
-      {!subscription && notice && <Link to="/student/join">Join another mess</Link>}
+      {(!subscription || subscription.status !== 'active') && (notice || cancellationNotice) && (
+        <Link to="/student/join">Join another mess</Link>
+      )}
     </div>
   );
 }

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node -e \"console.log('No tests configured in Stage 1')\""
+    "test": "node --test"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",

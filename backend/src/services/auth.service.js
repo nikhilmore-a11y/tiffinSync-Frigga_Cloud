@@ -16,7 +16,7 @@ function toPublicUser(user) {
 
 function createToken(user) {
   return jwt.sign(
-    { sub: user._id.toString(), role: user.role },
+    { id: user._id.toString(), sub: user._id.toString(), role: user.role },
     config.JWT_SECRET,
     { expiresIn: config.JWT_EXPIRES_IN },
   );
@@ -24,7 +24,15 @@ function createToken(user) {
 
 export async function registerUser({ name, email, password, role }) {
   const passwordHash = await bcrypt.hash(password, 12);
-  const user = await User.create({ name, email, passwordHash, role });
+  let user;
+  try {
+    user = await User.create({ name, email, passwordHash, role });
+  } catch (error) {
+    if (error.code === 11000 && (error.keyPattern?.email || error.keyValue?.email)) {
+      throw new ApiError(409, 'An account with this email already exists');
+    }
+    throw error;
+  }
 
   return { user: toPublicUser(user), token: createToken(user) };
 }

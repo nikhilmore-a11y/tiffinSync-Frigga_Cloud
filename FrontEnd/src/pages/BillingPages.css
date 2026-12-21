@@ -1,0 +1,17 @@
+.billing-page, .vendor-billing-page { display: grid; align-content: start; gap: 16px; }
+.billing-month-field { display: grid; gap: 6px; max-width: 220px; }
+.billing-month-field label { font-size: 13px; font-weight: 500; }
+.billing-month-field input { min-height: 38px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-control); padding: 8px; color: var(--color-text); background: var(--color-surface); }
+.billing-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.billing-summary > div { display: grid; gap: 4px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 16px; }
+.billing-summary span { color: var(--color-text-secondary); font-size: 12px; }
+.billing-summary strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.billing-section { display: grid; gap: 10px; }
+.billing-section h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.billing-table-wrap { overflow-x: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+.billing-table-wrap table { width: 100%; min-width: 520px; border-collapse: collapse; }
+.billing-table-wrap th, .billing-table-wrap td { padding: 11px 14px; border-bottom: 1px solid var(--color-border); text-align: left; }
+.billing-table-wrap th { color: var(--color-text-secondary); font-size: 12px; font-weight: 500; }
+.billing-table-wrap tr:last-child td { border-bottom: 0; }
+.billing-table-wrap td:last-child, .billing-table-wrap th:last-child { text-align: right; white-space: nowrap; }
+@media (max-width: 480px) { .billing-summary { grid-template-columns: 1fr; } }

@@ -4,6 +4,7 @@ import Subscription from '../models/Subscription.js';
 import User from '../models/User.js';
 import ApiError from '../utils/ApiError.js';
 import { APP_TIMEZONE, SUBSCRIPTION_STATUS } from '../utils/constants.js';
+import { getTodayDateString } from '../utils/time.js';
 
 const INVITE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const INVITE_CODE_LENGTH = 8;
@@ -65,7 +66,7 @@ export async function updateMess(vendorId, updates) {
   const mess = await Mess.findOneAndUpdate(
     { vendor: vendorId },
     { $set: updates },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   );
   if (!mess) throw new ApiError(404, 'Mess not found');
   return toMess(mess);
@@ -83,7 +84,7 @@ export async function regenerateInviteCode(vendorId) {
       const mess = await Mess.findOneAndUpdate(
         { vendor: vendorId },
         { $set: { inviteCode } },
-        { new: true, runValidators: true },
+        { returnDocument: 'after', runValidators: true },
       );
       if (!mess) throw new ApiError(404, 'Mess not found');
       return toMess(mess);
@@ -100,9 +101,11 @@ export async function listMessStudents(vendorId) {
   const mess = await Mess.findOne({ vendor: vendorId }).select('_id');
   if (!mess) throw new ApiError(404, 'Mess not found');
 
+  const today = getTodayDateString();
   const subscriptions = await Subscription.find({
     mess: mess._id,
-    status: SUBSCRIPTION_STATUS.ACTIVE,
+    startDate: { $lte: today },
+    $or: [{ endDate: null }, { endDate: { $gt: today } }],
   })
     .sort({ joinedAt: -1 })
     .populate({ path: 'student', select: 'name email' })
@@ -131,7 +134,7 @@ export async function removeMessStudent(vendorId, subscriptionId, endDate) {
       status: SUBSCRIPTION_STATUS.ACTIVE,
     },
     { $set: { status: SUBSCRIPTION_STATUS.INACTIVE, endDate } },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   );
   if (!subscription) throw new ApiError(404, 'Active student subscription not found');
 

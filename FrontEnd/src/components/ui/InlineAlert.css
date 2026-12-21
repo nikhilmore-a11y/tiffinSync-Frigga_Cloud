@@ -1,3 +1,4 @@
 .inline-alert { border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: 10px 12px; font-size: 12px; }
 .inline-alert-info { background: var(--color-subtle); color: var(--color-text-secondary); }
+.inline-alert-success { background: var(--color-success-bg); border-color: var(--color-success-bg); color: var(--color-success-text); }
 .inline-alert-error { background: var(--color-danger-bg); border-color: var(--color-danger-bg); color: var(--color-danger-text); }

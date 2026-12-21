@@ -1,7 +1,7 @@
 import Mess from '../models/Mess.js';
 import Subscription from '../models/Subscription.js';
 import ApiError from '../utils/ApiError.js';
-import { getTodayDateString } from '../utils/time.js';
+import { getTodayDateString, now } from '../utils/time.js';
 import { SUBSCRIPTION_STATUS } from '../utils/constants.js';
 
 function toSubscription(subscription, mess) {
@@ -44,7 +44,7 @@ export async function joinMess(studentId, inviteCode) {
     student: studentId,
     mess: mess._id,
     status: SUBSCRIPTION_STATUS.ACTIVE,
-    joinedAt: new Date(),
+    joinedAt: now(),
     startDate,
     endDate: null,
   });
@@ -53,14 +53,30 @@ export async function joinMess(studentId, inviteCode) {
 }
 
 export async function getMySubscription(studentId) {
-  const subscription = await Subscription.findOne({
+  const today = getTodayDateString();
+  let subscription = await Subscription.findOne({
     student: studentId,
-    status: SUBSCRIPTION_STATUS.ACTIVE,
+    startDate: { $lte: today },
+    $or: [{ endDate: null }, { endDate: { $gt: today } }],
   }).populate({
     path: 'mess',
     select: 'name timezone vendor',
     populate: { path: 'vendor', select: 'name' },
   });
+
+  if (!subscription) {
+    subscription = await Subscription.findOne({
+      student: studentId,
+      status: SUBSCRIPTION_STATUS.ACTIVE,
+      startDate: { $gt: today },
+    })
+      .sort({ startDate: 1 })
+      .populate({
+        path: 'mess',
+        select: 'name timezone vendor',
+        populate: { path: 'vendor', select: 'name' },
+      });
+  }
 
   if (!subscription) return null;
   return toSubscription(subscription, subscription.mess);
@@ -70,7 +86,7 @@ export async function cancelMySubscription(studentId, endDate) {
   const subscription = await Subscription.findOneAndUpdate(
     { student: studentId, status: SUBSCRIPTION_STATUS.ACTIVE },
     { $set: { status: SUBSCRIPTION_STATUS.INACTIVE, endDate } },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   );
   if (!subscription) throw new ApiError(404, 'Active subscription not found');
 

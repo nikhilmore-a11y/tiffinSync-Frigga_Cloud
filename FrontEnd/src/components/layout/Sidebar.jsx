@@ -1,7 +1,15 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, History, House, UtensilsCrossed, Users, ClipboardCheck, ReceiptText, LogOut } from 'lucide-react';
+import {
+  ClipboardCheck,
+  History,
+  House,
+  LayoutDashboard,
+  LogOut,
+  ReceiptText,
+  Users,
+  UtensilsCrossed,
+} from 'lucide-react';
 import './Sidebar.css';
-import Badge from '../ui/Badge.jsx';
 import useAuth from '../../hooks/useAuth.js';
 
 export default function Sidebar({ role, open, onClose }) {
@@ -10,15 +18,18 @@ export default function Sidebar({ role, open, onClose }) {
   const items = student
     ? [
         { label: 'Today', to: '/student', icon: LayoutDashboard, active: true },
-        { label: 'Meal history', icon: History, soon: true },
+      { label: 'Meal history', to: '/student/history', icon: History },
         { label: 'My mess', to: '/student/mess', icon: House },
+      { label: 'Billing', to: '/student/billing', icon: ReceiptText },
       ]
     : [
         { label: 'Overview', to: '/vendor', icon: LayoutDashboard, active: true },
-        { label: 'Meal setup', icon: UtensilsCrossed, soon: true },
+      { label: 'Mess setup', to: '/vendor/setup', icon: House },
+      { label: 'Meal setup', to: '/vendor/meals', icon: UtensilsCrossed },
         { label: 'Students', to: '/vendor/students', icon: Users },
-        { label: 'Attendance', icon: ClipboardCheck, soon: true },
-        { label: 'Billing', icon: ReceiptText, soon: true },
+      { label: 'Attendance', to: '/vendor/attendance', icon: ClipboardCheck },
+      { label: 'Consumption history', to: '/vendor/consumption', icon: History },
+      { label: 'Billing', to: '/vendor/billing', icon: ReceiptText },
       ];
 
   return (
@@ -27,10 +38,17 @@ export default function Sidebar({ role, open, onClose }) {
       <nav aria-label="Primary navigation">
         {items.map((item) => {
           const Icon = item.icon;
-          if (item.soon) {
-            return <div className="nav-item nav-disabled" key={item.label}><Icon size={16} /><span>{item.label}</span><Badge tone="muted">Soon</Badge></div>;
-          }
-          return <NavLink key={item.label} to={item.to} end={item.active} className={({ isActive }) => `nav-item ${isActive ? 'nav-active' : ''}`}><Icon size={16} /><span>{item.label}</span></NavLink>;
+          return (
+            <NavLink
+              key={item.label}
+              to={item.to}
+              end={item.active}
+              onClick={onClose}
+              className={({ isActive }) => `nav-item ${isActive ? 'nav-active' : ''}`}
+            >
+              <Icon size={16} /><span>{item.label}</span>
+            </NavLink>
+          );
         })}
       </nav>
       <div className="sidebar-user">
