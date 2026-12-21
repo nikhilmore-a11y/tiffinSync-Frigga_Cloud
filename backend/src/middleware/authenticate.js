@@ -1,7 +1,28 @@
-// STAGE 2 CONTRACT: Validate the bearer token, load the user, and attach req.user.
-// Stage 1 intentionally rejects every request instead of passing through silently.
+import jwt from 'jsonwebtoken';
+import User from '../models/User.js';
+import config from '../config/env.js';
 import ApiError from '../utils/ApiError.js';
+import asyncHandler from './asyncHandler.js';
 
-export default function authenticate(req, res, next) {
-  next(new ApiError(501, 'Not implemented in Stage 1'));
-}
+export default asyncHandler(async (req, res, next) => {
+  const [scheme, token] = (req.get('authorization') || '').split(' ');
+  if (scheme !== 'Bearer' || !token) {
+    return next(new ApiError(401, 'Authentication required'));
+  }
+
+  let payload;
+  try {
+    payload = jwt.verify(token, config.JWT_SECRET);
+  } catch {
+    return next(new ApiError(401, 'Invalid or expired token'));
+  }
+  if (typeof payload === 'string' || !payload.sub) {
+    return next(new ApiError(401, 'Invalid or expired token'));
+  }
+
+  const user = await User.findById(payload.sub);
+  if (!user) return next(new ApiError(401, 'Authentication required'));
+
+  req.user = user;
+  return next();
+});

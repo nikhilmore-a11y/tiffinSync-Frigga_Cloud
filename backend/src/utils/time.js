@@ -18,3 +18,9 @@ export function getCurrentTimeInAppTimezone() {
     hour12: false,
   }).format(new Date());
 }
+
+export function addDays(dateString, days) {
+  const date = new Date(`${dateString}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}

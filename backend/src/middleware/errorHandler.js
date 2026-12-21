@@ -10,6 +10,9 @@ export default function errorHandler(error, req, res, next) {
     statusCode = 400;
     message = 'Validation failed';
     details = Object.values(error.errors).map((item) => item.message);
+  } else if (error instanceof SyntaxError && 'body' in error) {
+    statusCode = 400;
+    message = 'Invalid JSON request body';
   } else if (error.name === 'CastError') {
     statusCode = 400;
     message = 'Invalid resource identifier';

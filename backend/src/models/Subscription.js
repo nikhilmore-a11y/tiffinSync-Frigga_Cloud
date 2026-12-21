@@ -7,11 +7,15 @@ const subscriptionSchema = new mongoose.Schema({
   mess: { type: mongoose.Schema.Types.ObjectId, ref: 'Mess', required: true },
   status: { type: String, enum: Object.values(SUBSCRIPTION_STATUS), default: SUBSCRIPTION_STATUS.ACTIVE },
   joinedAt: { type: Date, required: true, default: Date.now },
+  startDate: { type: String, required: true },
+  endDate: { type: String, default: null },
 }, { timestamps: true });
 
 subscriptionSchema.index(
   { student: 1 },
   { unique: true, partialFilterExpression: { status: 'active' } },
 );
+subscriptionSchema.index({ mess: 1, status: 1, joinedAt: -1 });
+subscriptionSchema.index({ student: 1, endDate: -1 });
 
 export default mongoose.model('Subscription', subscriptionSchema);

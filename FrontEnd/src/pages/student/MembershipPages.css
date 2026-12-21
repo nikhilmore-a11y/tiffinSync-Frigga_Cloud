@@ -1,0 +1,8 @@
+.membership-page { display: grid; align-content: start; gap: 16px; }
+.membership-form { display: grid; gap: 16px; padding: 16px; }
+.mess-details { display: grid; gap: 0; margin: 0; padding: 4px 16px; }
+.mess-details div { display: grid; grid-template-columns: minmax(100px, 180px) 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--color-border); }
+.mess-details div:last-child { border-bottom: 0; }
+.mess-details dt { color: var(--color-text-secondary); font-size: 12px; }
+.mess-details dd { margin: 0; }
+.membership-actions { border-top: 1px solid var(--color-border); padding: 16px; }

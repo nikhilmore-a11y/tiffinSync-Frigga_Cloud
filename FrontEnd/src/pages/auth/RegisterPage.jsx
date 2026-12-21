@@ -1,18 +1,22 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from '../../layouts/AuthLayout.jsx';
 import Input from '../../components/ui/Input.jsx';
 import Select from '../../components/ui/Select.jsx';
 import Button from '../../components/ui/Button.jsx';
 import InlineAlert from '../../components/ui/InlineAlert.jsx';
+import useAuth from '../../hooks/useAuth.js';
 import './LoginPage.css';
 
 export default function RegisterPage() {
   const [form, setForm] = useState({ name: '', email: '', password: '', role: '' });
   const [errors, setErrors] = useState({});
-  const [notice, setNotice] = useState('');
+  const [serverError, setServerError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { register } = useAuth();
+  const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const next = {};
     if (!form.name) next.name = 'Name is required';
@@ -22,7 +26,18 @@ export default function RegisterPage() {
     else if (form.password.length < 8) next.password = 'Password must be at least 8 characters';
     if (!form.role) next.role = 'Role is required';
     setErrors(next);
-    if (!Object.keys(next).length) setNotice('Authentication is not available yet. It arrives in the next development stage.');
+    setServerError('');
+    if (Object.keys(next).length) return;
+
+    setIsSubmitting(true);
+    try {
+      const user = await register(form);
+      navigate(user.role === 'student' ? '/student' : '/vendor', { replace: true });
+    } catch (error) {
+      setServerError(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -36,8 +51,8 @@ export default function RegisterPage() {
           <option value="student">Student</option>
           <option value="vendor">Vendor</option>
         </Select>
-        {notice && <InlineAlert tone="info">{notice}</InlineAlert>}
-        <Button type="submit">Register</Button>
+        {serverError && <InlineAlert tone="error">{serverError}</InlineAlert>}
+        <Button type="submit" loading={isSubmitting}>Register</Button>
       </form>
       <p className="auth-switch">Already have an account? <Link to="/login">Log in</Link></p>
     </AuthLayout>

@@ -84,3 +84,25 @@ The initial architecture is suitable as a starting point for TiffinSync. Develop
 ---
 
 *This review describes the repository at the time of analysis. It should be updated when significant architectural changes are made.*
+
+## Subsequent implementation update — Stage 1
+
+The following is a project status update, not part of the original Code0 review:
+
+- Registration and login now use bcrypt password hashes and signed JWTs.
+- `GET /api/v1/auth/me` validates the current bearer token.
+- Request bodies for authentication are validated with strict Zod schemas.
+- Protected frontend routes restore the session from local storage and load the current user.
+- The API is mounted under `/api/v1`; the existing `GET /api/health` path remains available.
+- Mess, subscription, meal response, consumption, and billing workflows remain unimplemented.
+
+## Subsequent implementation update — Stage 2
+
+The following is a project status update, not part of the original Code0 review:
+
+- Vendors can create and update one mess, regenerate its eight-character invitation code, and list or remove students in their own mess.
+- Students can join by invitation code, read their subscription, and cancel it.
+- Subscription `startDate` is inclusive; `endDate` is the exclusive effective date. Cancellation sets the end date to tomorrow in Asia/Kolkata, so today's plans remain eligible.
+- Cancellation is processed immediately by marking the subscription inactive. A later rejoin creates a new subscription whose start date does not overlap the previous subscription's end date.
+- Subscription indexes support active-list retrieval and finding a student's most recent end date.
+- Meal schedules, responses, consumption, headcount, and billing remain unimplemented.

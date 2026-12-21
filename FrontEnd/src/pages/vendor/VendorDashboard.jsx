@@ -11,10 +11,10 @@ const MOCK_ROWS = [
   { meal: 'Dinner', cutoff: '4:30 PM', price: '90', subscribed: 48, skipped: 9, expected: 39 },
 ];
 
-export default function VendorDashboard() {
+export default function VendorDashboard({ messName }) {
   return (
     <div className="page">
-      <PageHeader title="North Campus Mess" subtitle={formatTodayKolkata()} actions={<Badge tone="warning">Mock mess</Badge>} />
+      <PageHeader title={messName} subtitle={formatTodayKolkata()} actions={<Badge tone="warning">Sample data</Badge>} />
       <section className="stats-grid" aria-label="Today's statistics">
         <StatCard label="Subscribed students" value="48" />
         <StatCard label="Expected breakfast" value="41" />

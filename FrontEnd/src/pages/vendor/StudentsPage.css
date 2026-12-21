@@ -1,0 +1,21 @@
+.students-page { display: grid; align-content: start; gap: 16px; }
+.invite-panel { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; padding: 16px; }
+.invite-panel > div:first-child { display: grid; gap: 4px; }
+.invite-label { color: var(--color-text-secondary); font-size: 12px; }
+.invite-code { font-size: 20px; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+.invite-panel > .badge { margin-right: auto; }
+.invite-actions { display: flex; gap: 8px; }
+.invite-actions .button { display: inline-flex; align-items: center; gap: 6px; }
+.students-list { display: grid; }
+.student-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--color-border); }
+.student-row:last-child { border-bottom: 0; }
+.student-information { display: grid; min-width: 0; }
+.student-information span, .student-information small { color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.student-information small { color: var(--color-text-tertiary); }
+.student-row .button { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+@media (max-width: 520px) {
+  .invite-panel { align-items: flex-start; flex-direction: column; }
+  .invite-panel > .badge { margin-right: 0; }
+  .invite-actions { flex-wrap: wrap; }
+  .student-row { align-items: flex-start; }
+}
